@@ -32,6 +32,10 @@ export function initializeMusic(client) {
         },
         defaultSearchPlatform: lavalinkConfig.defaultSearchPlatform,
         restVersion: lavalinkConfig.restVersion,
+        // Riffy removes a node for good after 3 reconnects by default, and the
+        // count never resets, so public nodes all disappear over time.
+        reconnectTries: Infinity,
+        reconnectTimeout: 10_000,
         bypassChecks: {
             nodeFetchInfo: true,
         },
