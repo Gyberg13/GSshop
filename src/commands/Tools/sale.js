@@ -11,7 +11,7 @@ const IMAGE_EXTENSIONS = {
 
 export default {
     data: new SlashCommandBuilder()
-        .setName('sale')
+        .setName('sälj')
         .setDescription('Lägg upp en vara till salu')
         .setDefaultMemberPermissions(PermissionFlagsBits.ManageMessages)
         .setDMPermission(false)
