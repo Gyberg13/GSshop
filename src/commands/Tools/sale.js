@@ -18,7 +18,9 @@ export default {
         .addStringOption(o => o.setName('namn').setDescription('Varans namn').setMaxLength(200).setRequired(true))
         .addStringOption(o => o.setName('pris').setDescription('Varans pris, t.ex. 50 kr').setMaxLength(100).setRequired(true))
         .addStringOption(o => o.setName('filstorlek').setDescription('Filens storlek, t.ex. 25 MB').setMaxLength(100).setRequired(true))
-        .addAttachmentOption(o => o.setName('bild').setDescription('Bild på varan').setRequired(true)),
+        .addAttachmentOption(o => o.setName('bild').setDescription('Bild på varan').setRequired(true))
+        // Optional options must come after the required ones.
+        .addStringOption(o => o.setName('extra-info').setDescription('Valfritt: något mer köparen bör veta').setMaxLength(1000)),
 
     // A prefix message can't fill in the image option.
     slashOnly: true,
@@ -39,17 +41,22 @@ export default {
 
         const fileName = `bild.${extension}`;
 
+        const extraInfo = interaction.options.getString('extra-info')?.trim();
+
         // A plain object, because createEmbed removes emojis and footers.
         const embed = {
             color: 0xf1c40f,
-            description: '# 🛒✨ GS SHOP ✨🛒',
+            description: '# 🛒✨ GS SHOP ✨🛒\n🔥 **Ny vara till salu!** 🔥\n━━━━━━━━━━━━━━━━━━━━',
             fields: [
-                { name: '📦 Namn', value: interaction.options.getString('namn') },
-                { name: '💰 Pris', value: interaction.options.getString('pris'), inline: true },
-                { name: '💾 Filstorlek', value: interaction.options.getString('filstorlek'), inline: true },
+                { name: '📦 Namn', value: `**${interaction.options.getString('namn')}**` },
+                { name: '💰 Pris', value: `💵 ${interaction.options.getString('pris')}`, inline: true },
+                { name: '💾 Filstorlek', value: `📁 ${interaction.options.getString('filstorlek')}`, inline: true },
+                ...(extraInfo ? [{ name: '📝 Extra info', value: `💡 ${extraInfo}` }] : []),
+                { name: '━━━━━━━━━━━━━━━━━━━━', value: '🎫 **Sugen på att köpa?**\nÖppna en ticket 📩 eller sätt dig i väntrummet ⏳' },
             ],
             image: { url: `attachment://${fileName}` },
-            footer: { text: '🎫 Är du sugen på att köpa? Öppna då en ticket eller sätt dig i väntrum! ⏳' },
+            footer: { text: '⭐ GS SHOP • Tack för att du handlar hos oss! 💛' },
+            timestamp: new Date().toISOString(),
         };
 
         await InteractionHelper.safeEditReply(interaction, {
