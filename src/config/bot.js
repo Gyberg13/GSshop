@@ -450,7 +450,6 @@ export const botConfig = {
   features: {
     // Core systems.
     economy: true,
-    leveling: true,
     moderation: true,
     logging: true,
     welcome: true,
@@ -464,7 +463,6 @@ export const botConfig = {
     // Security and self-service systems.
     verification: true,
     reactionRoles: true,
-    joinToCreate: true,
 
     // Utility/quality-of-life modules.
     voice: true,
@@ -535,8 +533,6 @@ const COMMAND_CATEGORY_FEATURE_MAP = {
   economy: "economy",
   fun: "fun",
   giveaway: "giveaways",
-  jointocreate: "joinToCreate",
-  leveling: "leveling",
   logging: "logging",
   moderation: "moderation",
   music: "music",

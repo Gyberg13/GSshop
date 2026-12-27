@@ -9,8 +9,6 @@ export const CATEGORY_ICONS = {
   Economy: '💰',
   Fun: '🎮',
   Giveaway: '🎉',
-  JoinToCreate: '🔌',
-  Leveling: '📊',
   Logging: '📝',
   Moderation: '🛡️',
   Music: '🎵',

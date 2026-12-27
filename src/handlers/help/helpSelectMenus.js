@@ -24,7 +24,6 @@ const CATEGORY_ICONS = {
     Economy: "💰",
     Music: "🎵",
     Fun: "🎮",
-    Leveling: "📊",
     Utility: "🔧",
     Ticket: "🎫",
     Welcome: "👋",
@@ -35,7 +34,6 @@ const CATEGORY_ICONS = {
     "Reaction Roles": "🎭",
     Community: "👥",
     Birthday: "🎂",
-    "Join To Create": "🔌",
     Verification: "✅",
     Config: "⚙️",
 };
